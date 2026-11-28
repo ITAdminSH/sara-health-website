@@ -293,22 +293,60 @@
           <p style="font-size:.82rem;">También puedes escribirnos directamente por WhatsApp para recibir orientación.</p>
           <a class="btn" href="https://wa.me/573113138893?text=Hola%2C%20SaraHealth.%20Quisiera%20solicitar%20informaci%C3%B3n." target="_blank" rel="noopener">Escribir por WhatsApp ↗</a>
         </div>
+
         <form id="contactForm">
-          <div><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" placeholder="¿Cómo te llamas?" required></div>
-          <div><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" placeholder="Tu número de contacto" autocomplete="tel" required></div>
-          <div><label for="email">Correo electrónico</label><input id="email" name="email" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required></div>
-          <div><label for="servicio">Servicio de interés</label><select id="servicio" name="servicio" required><option value="">Selecciona un servicio</option><option>Cuidado y acompañamiento</option><option>Acompañamiento a citas médicas</option><option>Enfermería clínica a domicilio</option><option>Evaluación del paciente</option><option>Otro / Quiero orientación</option></select></div>
-          <div><label for="ciudad">Ciudad o municipio</label><input id="ciudad" name="ciudad" placeholder="Ej. Palmira, Cali, Buga"></div>
-          <div class="full"><label for="mensaje">¿Cómo podemos ayudarte?</label><textarea id="mensaje" name="mensaje" maxlength="2000" placeholder="Cuéntanos brevemente qué necesitas. Evita incluir diagnósticos, documentos o información clínica sensible en este formulario."></textarea></div>
-          <div class="full" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;" aria-hidden="true"><label for="website">No diligencies este campo</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div>
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" placeholder="¿Cómo te llamas?" required>
+          </div>
+
+          <div>
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" placeholder="Tu número de contacto" autocomplete="tel" required>
+          </div>
+
+          <div>
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
+          </div>
+
+          <div>
+            <label for="servicio">Servicio de interés</label>
+            <select id="servicio" name="servicio" required>
+              <option value="">Selecciona un servicio</option>
+              <option>Cuidado y acompañamiento</option>
+              <option>Acompañamiento a citas médicas</option>
+              <option>Enfermería clínica a domicilio</option>
+              <option>Evaluación del paciente</option>
+              <option>Otro / Quiero orientación</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="ciudad">Ciudad o municipio</label>
+            <input id="ciudad" name="ciudad" placeholder="Ej. Palmira, Cali, Buga">
+          </div>
+
+          <div class="full">
+            <label for="mensaje">¿Cómo podemos ayudarte?</label>
+            <textarea id="mensaje" name="mensaje" maxlength="2000" required placeholder="Cuéntanos brevemente qué necesitas. Evita incluir diagnósticos, documentos o información clínica sensible en este formulario."></textarea>
+          </div>
+
+          <div class="full" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+            <label for="website">No diligencies este campo</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
           <div class="full" style="display:flex;align-items:flex-start;gap:9px;">
             <input id="consentimiento" name="consentimiento" type="checkbox" required style="width:auto;margin-top:5px;">
             <label for="consentimiento" style="font-weight:400;margin:0;">Autorizo a SaraHealth a utilizar estos datos para responder mi solicitud de contacto. No incluiré información clínica sensible.</label>
           </div>
+
           <div class="full" style="display:flex;gap:12px;flex-wrap:wrap;">
             <button class="btn" type="submit" id="sendEmail">Enviar solicitud por correo ✉</button>
             <button class="btn light" type="button" id="sendWhatsApp">Continuar por WhatsApp ↗</button>
           </div>
+
           <p class="form-note full" id="formStatus" role="status" aria-live="polite">El correo se enviará directamente a SaraHealth. No necesitas abrir tu aplicación de correo.</p>
         </form>
       </div>
@@ -322,8 +360,16 @@
           <a class="brand" href="#inicio"><span class="brand-mark">✚</span><span>SaraHealth<small>SERVICIOS DE ENFERMERÍA Y CUIDADO</small></span></a>
           <p>Presencia que alivia, cuidado que acompaña. Atención con calidad humana para pacientes y familias.</p>
         </div>
-        <div><h3>Explora</h3><p><a href="#nosotros">Nosotros</a></p><p><a href="#servicios">Servicios</a></p><p><a href="#cobertura">Cobertura</a></p><p><a href="#contacto">Contáctenos</a></p></div>
-        <div><h3>Síguenos en redes</h3><p>Conoce más sobre nuestro trabajo y nuestra forma de cuidar.</p>
+        <div>
+          <h3>Explora</h3>
+          <p><a href="#nosotros">Nosotros</a></p>
+          <p><a href="#servicios">Servicios</a></p>
+          <p><a href="#cobertura">Cobertura</a></p>
+          <p><a href="#contacto">Contáctenos</a></p>
+        </div>
+        <div>
+          <h3>Síguenos en redes</h3>
+          <p>Conoce más sobre nuestro trabajo y nuestra forma de cuidar.</p>
           <div class="socials">
             <a href="https://www.instagram.com/sarahealth.co/" aria-label="Instagram" target="_blank" rel="noopener">ig</a>
             <a href="https://www.facebook.com/sarahealth.co/" aria-label="Facebook" target="_blank" rel="noopener">f</a>
@@ -331,11 +377,15 @@
           </div>
         </div>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> SaraHealth. Todos los derechos reservados.</span><span>La atención se presta de acuerdo con valoración, disponibilidad y alcance profesional.</span></div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> SaraHealth. Todos los derechos reservados.</span>
+        <span>La atención se presta de acuerdo con valoración, disponibilidad y alcance profesional.</span>
+      </div>
     </div>
   </footer>
 
   <a class="whatsapp-float" href="https://wa.me/573113138893?text=Hola%2C%20SaraHealth.%20Quisiera%20informaci%C3%B3n." target="_blank" rel="noopener">☏ WhatsApp</a>
+
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -346,6 +396,8 @@
 
     function buildContactMessage() {
       const data = new FormData(contactForm);
+      const message = document.getElementById('mensaje').value.trim();
+
       return [
         'Hola, SaraHealth. Quisiera solicitar información.',
         'Nombre: ' + data.get('nombre'),
@@ -353,24 +405,35 @@
         'Correo: ' + data.get('email'),
         'Servicio: ' + data.get('servicio'),
         'Ciudad: ' + (data.get('ciudad') || 'No especificada'),
-        'Mensaje: ' + (data.get('mensaje') || 'Quisiera recibir orientación.')
+        'Mensaje: ' + message
       ].join('\n');
     }
 
     document.getElementById('sendWhatsApp').addEventListener('click', function() {
       if (!contactForm.reportValidity()) return;
+
       const message = buildContactMessage();
       const whatsappUrl = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message);
+
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     });
 
     contactForm.addEventListener('submit', async function(e) {
       e.preventDefault();
+
       if (!contactForm.reportValidity()) return;
       if (emailButton.disabled) return;
 
-      const data = Object.fromEntries(new FormData(contactForm).entries());
+      const data = Object.fromEntries(
+        new FormData(contactForm).entries()
+      );
+
+      // Captura explícita del mensaje
+      data.mensaje = document.getElementById('mensaje').value.trim();
+
+      // Captura explícita del consentimiento
       data.consentimiento = document.getElementById('consentimiento').checked;
+
       emailButton.disabled = true;
       emailButton.textContent = 'Enviando…';
       formStatus.textContent = 'Estamos enviando tu solicitud de forma segura…';
@@ -379,18 +442,29 @@
       try {
         const response = await fetch('/api/contact', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json'
+          },
           body: JSON.stringify(data)
         });
+
         const result = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(result.error || 'No fue posible enviar tu solicitud.');
+
+        if (!response.ok) {
+          throw new Error(
+            result.error || 'No fue posible enviar tu solicitud.'
+          );
+        }
 
         formStatus.textContent = '¡Gracias! Tu solicitud fue enviada correctamente a SaraHealth. Nos pondremos en contacto contigo.';
         formStatus.style.color = '#08734f';
+
         contactForm.reset();
+
       } catch (error) {
         formStatus.textContent = error.message || 'Ocurrió un error. Intenta nuevamente o contáctanos por WhatsApp.';
         formStatus.style.color = '#a12b2b';
+
       } finally {
         emailButton.disabled = false;
         emailButton.textContent = 'Enviar solicitud por correo ✉';
