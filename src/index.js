@@ -170,15 +170,16 @@ export default {
         }
       );
 
-      // Diagnóstico de errores de Resend
+      // Diagnóstico ampliado de errores de Resend
       if (!response.ok) {
         const errorDetails = await response.text();
 
         console.error("RESEND_DIAGNOSTIC:", JSON.stringify({
           status: response.status,
           statusText: response.statusText,
-          contentType: response.headers.get("content-type"),
-          requestId: response.headers.get("x-resend-id"),
+          responseUrl: response.url,
+          redirected: response.redirected,
+          headers: Object.fromEntries(response.headers.entries()),
           bodyLength: errorDetails.length,
           body: errorDetails
         }));
