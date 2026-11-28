@@ -1,4 +1,3 @@
-
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -31,7 +30,7 @@ export default {
     const url = new URL(request.url);
 
     // ==========================================
-    // PRUEBA TEMPORAL DE AUTENTICACIÓN RESEND
+    // PRUEBA TEMPORAL DE ENVÍO DIRECTO CON RESEND
     // ==========================================
 
     if (url.pathname === "/api/resend-check") {
@@ -50,19 +49,25 @@ export default {
 
       try {
         const response = await fetch(
-          "https://api.resend.com/domains",
+          "https://api.resend.com/emails",
           {
-            method: "GET",
+            method: "POST",
             headers: {
               "Authorization": `Bearer ${env.RESEND_API_KEY}`,
               "Content-Type": "application/json"
-            }
+            },
+            body: JSON.stringify({
+              from: "Sara Health <notificaciones@envios.sarahealth.com.co>",
+              to: ["delivered@resend.dev"],
+              subject: "Prueba técnica de Sara Health",
+              html: "<h2>Prueba de envío</h2><p>Conexión directa desde Cloudflare Worker.</p>"
+            })
           }
         );
 
         const body = await response.text();
 
-        console.log("RESEND_AUTH_TEST:", JSON.stringify({
+        console.log("RESEND_SEND_TEST:", JSON.stringify({
           status: response.status,
           statusText: response.statusText,
           responseUrl: response.url,
@@ -74,7 +79,7 @@ export default {
         }));
 
         return json({
-          test: "Resend authentication",
+          test: "Resend email sending",
           status: response.status,
           success: response.ok,
           response: body
@@ -82,7 +87,7 @@ export default {
 
       } catch (error) {
         console.error(
-          "RESEND_AUTH_TEST_ERROR:",
+          "RESEND_SEND_TEST_ERROR:",
           error.message
         );
 
@@ -245,7 +250,7 @@ export default {
         }
       );
 
-      // Diagnóstico ampliado de errores de Resend
+      // Diagnóstico ampliado de errores
       if (!response.ok) {
         const errorDetails = await response.text();
 
