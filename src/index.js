@@ -21,18 +21,20 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Las demás solicitudes se sirven desde el sitio web
+    // Servir el sitio web normalmente
     if (url.pathname !== "/api/contact") {
       return env.ASSETS.fetch(request);
     }
 
-    // Solo aceptar solicitudes POST
+    // Aceptar únicamente POST
     if (request.method !== "POST") {
       return json({ error: "Método no permitido" }, 405);
     }
 
-    // Verificar que exista la clave de Resend
+    // Verificar la API Key
     if (!env.RESEND_API_KEY) {
+      console.error("Falta configurar RESEND_API_KEY");
+
       return json({
         error: "Servicio de correo no configurado"
       }, 500);
@@ -41,61 +43,38 @@ export default {
     try {
       const data = await request.json();
 
-      // Protección contra bots mediante campo trampa
+      // Protección contra bots (honeypot)
       if (data.website) {
         return json({ success: true });
       }
 
-      // Capturar los nombres reales enviados por el formulario
-      const name = String(
-        data.nombre || data.name || ""
-      ).trim();
-
-      const phone = String(
-        data.telefono || data.phone || ""
-      ).trim();
-
-      const email = String(
-        data.email || ""
-      ).trim();
-
-      const service = String(
-        data.servicio || data.service || ""
-      ).trim();
-
-      const city = String(
-        data.ciudad || data.city || ""
-      ).trim();
-
-      const message = String(
-        data.mensaje || data.message || ""
-      ).trim();
+      // Capturar campos del formulario
+      const name = String(data.nombre || data.name || "").trim();
+      const phone = String(data.telefono || data.phone || "").trim();
+      const email = String(data.email || "").trim();
+      const service = String(data.servicio || data.service || "").trim();
+      const city = String(data.ciudad || data.city || "").trim();
+      const message = String(data.mensaje || data.message || "").trim();
 
       const consent = Boolean(
         data.consentimiento || data.consent
       );
 
-      // Validación de campos obligatorios
-      if (
-        !name ||
-        !phone ||
-        !email ||
-        !message ||
-        !consent
-      ) {
+      // Validar campos obligatorios
+      if (!name || !phone || !email || !message || !consent) {
         return json({
           error: "Completa los campos obligatorios."
         }, 400);
       }
 
-      // Validar formato del correo
+      // Validar correo electrónico
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return json({
           error: "El correo electrónico no es válido."
         }, 400);
       }
 
-      // Preparar contenido del correo
+      // Construir correo HTML
       const html = `
         <h2>Nuevo contacto desde Sara Health</h2>
 
@@ -140,15 +119,30 @@ export default {
         }
       );
 
+      // Diagnóstico cuando Resend rechaza el envío
       if (!response.ok) {
-  const errorDetails = await response.text();
+        const errorDetails = await response.text();
 
-  console.error("RESEND_ERROR_DETAILS:", errorDetails);
+        console.error("RESEND_DIAGNOSTIC:", JSON.stringify({
+          status: response.status,
+          statusText: response.statusText,
+          contentType: response.headers.get("content-type"),
+          requestId: response.headers.get("x-resend-id"),
+          bodyLength: errorDetails.length,
+          body: errorDetails
+        }));
 
-  return json({
-    error: "No fue posible enviar el mensaje. Intenta nuevamente."
-  }, 502);
-}
+        return json({
+          error: "No fue posible enviar el mensaje. Intenta nuevamente."
+        }, 502);
+      }
+
+      // Envío exitoso
+      const resendResult = await response.json();
+
+      console.log("RESEND_SUCCESS:", JSON.stringify({
+        id: resendResult.id || null
+      }));
 
       return json({
         success: true,
@@ -156,7 +150,7 @@ export default {
       });
 
     } catch (error) {
-      console.error("Error procesando contacto:", error);
+      console.error("ERROR_PROCESANDO_CONTACTO:", error.message);
 
       return json({
         error: "Error procesando la solicitud."
