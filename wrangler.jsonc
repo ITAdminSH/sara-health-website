@@ -1,0 +1,12 @@
+{
+  "name": "sara-health-website",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  }
+}
