@@ -17,23 +17,31 @@ function escapeHtml(value) {
   })[char]);
 }
 
+function isChecked(value) {
+  return value === true ||
+    value === "true" ||
+    value === "on" ||
+    value === "1" ||
+    value === 1;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Servir el sitio web normalmente
+    // Servir normalmente el sitio web
     if (url.pathname !== "/api/contact") {
       return env.ASSETS.fetch(request);
     }
 
-    // Aceptar únicamente POST
+    // Solo aceptar POST
     if (request.method !== "POST") {
       return json({ error: "Método no permitido" }, 405);
     }
 
-    // Verificar la API Key
+    // Verificar API Key
     if (!env.RESEND_API_KEY) {
-      console.error("Falta configurar RESEND_API_KEY");
+      console.error("Falta RESEND_API_KEY");
 
       return json({
         error: "Servicio de correo no configurado"
@@ -43,31 +51,74 @@ export default {
     try {
       const data = await request.json();
 
-      // Protección contra bots (honeypot)
+      // Diagnóstico sin registrar datos personales
+      console.log("FORM_FIELDS_RECEIVED:", JSON.stringify({
+        fields: Object.keys(data),
+        nombre: Boolean(data.nombre || data.name),
+        telefono: Boolean(data.telefono || data.phone),
+        email: Boolean(data.email),
+        mensaje: Boolean(data.mensaje || data.message),
+        consentimiento: isChecked(
+          data.consentimiento ?? data.consent
+        ),
+        website: Boolean(data.website)
+      }));
+
+      // Protección contra bots
       if (data.website) {
         return json({ success: true });
       }
 
       // Capturar campos del formulario
-      const name = String(data.nombre || data.name || "").trim();
-      const phone = String(data.telefono || data.phone || "").trim();
-      const email = String(data.email || "").trim();
-      const service = String(data.servicio || data.service || "").trim();
-      const city = String(data.ciudad || data.city || "").trim();
-      const message = String(data.mensaje || data.message || "").trim();
+      const name = String(
+        data.nombre || data.name || ""
+      ).trim();
 
-      const consent = Boolean(
-        data.consentimiento || data.consent
+      const phone = String(
+        data.telefono || data.phone || ""
+      ).trim();
+
+      const email = String(
+        data.email || ""
+      ).trim();
+
+      const service = String(
+        data.servicio || data.service || ""
+      ).trim();
+
+      const city = String(
+        data.ciudad || data.city || ""
+      ).trim();
+
+      const message = String(
+        data.mensaje || data.message || ""
+      ).trim();
+
+      const consent = isChecked(
+        data.consentimiento ?? data.consent
       );
 
       // Validar campos obligatorios
-      if (!name || !phone || !email || !message || !consent) {
+      const missing = [];
+
+      if (!name) missing.push("nombre");
+      if (!phone) missing.push("telefono");
+      if (!email) missing.push("email");
+      if (!message) missing.push("mensaje");
+      if (!consent) missing.push("consentimiento");
+
+      if (missing.length > 0) {
+        console.error(
+          "FORM_VALIDATION_FAILED:",
+          JSON.stringify({ missing })
+        );
+
         return json({
           error: "Completa los campos obligatorios."
         }, 400);
       }
 
-      // Validar correo electrónico
+      // Validar formato del correo
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return json({
           error: "El correo electrónico no es válido."
@@ -100,7 +151,7 @@ export default {
         <p>Mensaje enviado desde el formulario web de Sara Health.</p>
       `;
 
-      // Enviar correo mediante Resend
+      // Enviar correo con Resend
       const response = await fetch(
         "https://api.resend.com/emails",
         {
@@ -119,7 +170,7 @@ export default {
         }
       );
 
-      // Diagnóstico cuando Resend rechaza el envío
+      // Diagnóstico de errores de Resend
       if (!response.ok) {
         const errorDetails = await response.text();
 
@@ -137,7 +188,6 @@ export default {
         }, 502);
       }
 
-      // Envío exitoso
       const resendResult = await response.json();
 
       console.log("RESEND_SUCCESS:", JSON.stringify({
@@ -150,7 +200,10 @@ export default {
       });
 
     } catch (error) {
-      console.error("ERROR_PROCESANDO_CONTACTO:", error.message);
+      console.error(
+        "ERROR_PROCESANDO_CONTACTO:",
+        error.message
+      );
 
       return json({
         error: "Error procesando la solicitud."
