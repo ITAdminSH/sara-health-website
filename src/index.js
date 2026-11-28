@@ -141,18 +141,14 @@ export default {
       );
 
       if (!response.ok) {
-        const errorDetails = await response.text();
+  const errorDetails = await response.text();
 
-        console.error(
-          "Error de Resend:",
-          response.status,
-          errorDetails
-        );
+  console.error("RESEND_ERROR_DETAILS:", errorDetails);
 
-        return json({
-          error: "No fue posible enviar el mensaje. Intenta nuevamente."
-        }, 502);
-      }
+  return json({
+    error: "No fue posible enviar el mensaje. Intenta nuevamente."
+  }, 502);
+}
 
       return json({
         success: true,
