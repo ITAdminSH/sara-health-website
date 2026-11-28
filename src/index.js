@@ -1,3 +1,4 @@
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -29,14 +30,86 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Servir normalmente el sitio web
+    // ==========================================
+    // PRUEBA TEMPORAL DE AUTENTICACIÓN RESEND
+    // ==========================================
+
+    if (url.pathname === "/api/resend-check") {
+
+      if (request.method !== "GET") {
+        return json({
+          error: "Método no permitido"
+        }, 405);
+      }
+
+      if (!env.RESEND_API_KEY) {
+        return json({
+          error: "RESEND_API_KEY no configurada"
+        }, 500);
+      }
+
+      try {
+        const response = await fetch(
+          "https://api.resend.com/domains",
+          {
+            method: "GET",
+            headers: {
+              "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+              "Content-Type": "application/json"
+            }
+          }
+        );
+
+        const body = await response.text();
+
+        console.log("RESEND_AUTH_TEST:", JSON.stringify({
+          status: response.status,
+          statusText: response.statusText,
+          responseUrl: response.url,
+          headers: Object.fromEntries(
+            response.headers.entries()
+          ),
+          bodyLength: body.length,
+          body: body
+        }));
+
+        return json({
+          test: "Resend authentication",
+          status: response.status,
+          success: response.ok,
+          response: body
+        }, response.ok ? 200 : 502);
+
+      } catch (error) {
+        console.error(
+          "RESEND_AUTH_TEST_ERROR:",
+          error.message
+        );
+
+        return json({
+          error: "Error de conexión con Resend",
+          details: error.message
+        }, 500);
+      }
+    }
+
+    // ==========================================
+    // SERVIR NORMALMENTE EL SITIO WEB
+    // ==========================================
+
     if (url.pathname !== "/api/contact") {
       return env.ASSETS.fetch(request);
     }
 
+    // ==========================================
+    // FORMULARIO DE CONTACTO
+    // ==========================================
+
     // Solo aceptar POST
     if (request.method !== "POST") {
-      return json({ error: "Método no permitido" }, 405);
+      return json({
+        error: "Método no permitido"
+      }, 405);
     }
 
     // Verificar API Key
@@ -66,7 +139,9 @@ export default {
 
       // Protección contra bots
       if (data.website) {
-        return json({ success: true });
+        return json({
+          success: true
+        });
       }
 
       // Capturar campos del formulario
@@ -179,7 +254,9 @@ export default {
           statusText: response.statusText,
           responseUrl: response.url,
           redirected: response.redirected,
-          headers: Object.fromEntries(response.headers.entries()),
+          headers: Object.fromEntries(
+            response.headers.entries()
+          ),
           bodyLength: errorDetails.length,
           body: errorDetails
         }));
